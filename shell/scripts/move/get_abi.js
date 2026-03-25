@@ -2,8 +2,9 @@ require("dotenv").config();
 const fs = require("node:fs");
 
 const modules = [
-  { address: process.env.VITE_MODULE_ADDRESS, name: "message_board" },
-  { address: "0x1", name: "coin" },
+  { address: process.env.VITE_MODULE_ADDRESS, name: "user_module" },
+  { address: process.env.VITE_MODULE_ADDRESS, name: "circle_of_friends" },
+  { address: process.env.VITE_MODULE_ADDRESS, name: "locket_moment" },
 ];
 
 async function getAbi() {
