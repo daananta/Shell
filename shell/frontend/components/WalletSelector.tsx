@@ -109,7 +109,7 @@ function ConnectWalletDialog({ close }: ConnectWalletDialogProps) {
 
         {hasAptosConnectWallets && (
           <div className="flex flex-col gap-2 pt-3">
-            {aptosConnectWallets.map((wallet) => (
+            {aptosConnectWallets.map((wallet: any) => (
               <AptosConnectWalletRow key={wallet.name} wallet={wallet} onConnect={close} />
             ))}
             <p className="flex gap-1 justify-center items-center text-muted-foreground text-sm">
@@ -135,7 +135,7 @@ function ConnectWalletDialog({ close }: ConnectWalletDialogProps) {
         )}
 
         <div className="flex flex-col gap-3 pt-3">
-          {availableWallets.map((wallet) => (
+          {availableWallets.map((wallet: any) => (
             <WalletRow key={wallet.name} wallet={wallet} onConnect={close} />
           ))}
           {!!installableWallets.length && (
@@ -146,7 +146,7 @@ function ConnectWalletDialog({ close }: ConnectWalletDialogProps) {
                 </Button>
               </CollapsibleTrigger>
               <CollapsibleContent className="flex flex-col gap-3">
-                {installableWallets.map((wallet) => (
+                {installableWallets.map((wallet: any) => (
                   <WalletRow key={wallet.name} wallet={wallet} onConnect={close} />
                 ))}
               </CollapsibleContent>
