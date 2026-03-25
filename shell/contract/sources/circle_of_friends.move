@@ -29,6 +29,17 @@ module my_addr::circle_of_friends {
         });
     }
 
+    /// Package-visible version for use by user_profile::register
+    public(package) fun init_circle_internal(account: &signer) {
+        let addr = signer::address_of(account);
+        if (!exists<Circle>(addr)) {
+            move_to(account, Circle {
+                friends: vector::empty(),
+                pending_requests: vector::empty(),
+            });
+        };
+    }
+
     //Gửi yêu cầu kết bạn 
     public entry fun send_request(user: &signer, receiver_addr: address) {
         let sender_addr  = signer::address_of(user);
@@ -38,8 +49,8 @@ module my_addr::circle_of_friends {
 
         let receiver_circle = borrow_global_mut<Circle>(receiver_addr);
 
-        assert!(receiver_circle.friends.contains(&sender_addr), 999);
-        assert!(receiver_circle.pending_requests.contains(&sender_addr), 999);
+        assert!(!receiver_circle.friends.contains(&sender_addr), 999);
+        assert!(!receiver_circle.pending_requests.contains(&sender_addr), 999);
 
         receiver_circle.pending_requests.push_back(sender_addr);
     }

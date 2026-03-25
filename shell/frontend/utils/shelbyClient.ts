@@ -1,12 +1,20 @@
-import { ShelbyClient } from "@shelby-protocol/sdk";
+import { ShelbyClient } from "@shelby-protocol/sdk/browser";
+import { Network } from "@aptos-labs/ts-sdk";
 import { SHELBY_API_KEY } from "@/constants";
 
+let _shelbyClient: ShelbyClient | null = null;
+
 export function getShelbyClient(): ShelbyClient {
-  // Bắt lỗi ngay lập tức mà không làm sập React Component Tree
   if (!SHELBY_API_KEY || SHELBY_API_KEY.trim() === "") {
-    throw new Error("Hệ thống chưa cấu hình SHELBY_API_KEY. Vui lòng kiểm tra file .env!");
+    throw new Error("SHELBY_API_KEY is not configured. Please check your .env file!");
   }
-  
-  // Chỉ khởi tạo khi chắc chắn có key
-  return new ShelbyClient({ apiKey: SHELBY_API_KEY });
+
+  if (!_shelbyClient) {
+    _shelbyClient = new ShelbyClient({
+      apiKey: SHELBY_API_KEY,
+      network: Network.SHELBYNET,
+    });
+  }
+
+  return _shelbyClient;
 }

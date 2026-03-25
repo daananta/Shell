@@ -6,6 +6,9 @@ module my_addr::user_module {
     use aptos_framework::timestamp;
     use aptos_framework::event;
 
+    use my_addr::circle_of_friends;
+    use my_addr::locket_moment;
+
 
     struct UserProfile has key {
         username: String,
@@ -40,9 +43,19 @@ module my_addr::user_module {
         })
     }
 
+    /// Combined registration: create_profile + init_circle + init_inbox in ONE transaction
+    public entry fun register(user: &signer, username: String, avatar_blob_id: vector<u8>) {
+        // 1. Create profile
+        create_profile(user, username, avatar_blob_id);
+        // 2. Init circle of friends
+        circle_of_friends::init_circle_internal(user);
+        // 3. Init inbox for moments
+        locket_moment::init_inbox_internal(user);
+    }
+
     public entry fun update_avatar(user: &signer, new_avatar_blob_id: vector<u8>) {
         let user_addr = signer::address_of(user);
-        assert!(!exists<UserProfile>(user_addr), 999);
+        assert!(exists<UserProfile>(user_addr), 999);
 
         let profile = borrow_global_mut<UserProfile>(user_addr);
 
@@ -51,7 +64,7 @@ module my_addr::user_module {
 
     public entry fun update_username(user: &signer, new_username: String) {
         let user_addr = signer::address_of(user);
-        assert!(!exists<UserProfile>(user_addr), 999);
+        assert!(exists<UserProfile>(user_addr), 999);
 
         let profile = borrow_global_mut<UserProfile>(user_addr);
         profile.username = new_username;

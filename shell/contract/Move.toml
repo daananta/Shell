@@ -4,7 +4,7 @@ version = "1.0.0"
 authors = []
 
 [addresses]
-my_addr = "0x5cea8ec952885dce79d7c5b1a1e3a912be7de2bbc61a04ab2502a369d8bcef01"
+my_addr = "0x6607c890b69ca4fab5449205d9c8de56f63359659145789cc2475266aae83dbb"
 
 [dependencies]
 AptosFramework = { git = "https://github.com/aptos-labs/aptos-framework.git", rev = "mainnet", subdir = "aptos-framework" }
