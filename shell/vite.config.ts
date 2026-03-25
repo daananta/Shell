@@ -7,6 +7,15 @@ import topLevelAwait from "vite-plugin-top-level-await";
 export default defineConfig({
   build: {
     outDir: "dist",
+    rollupOptions: {
+      onLog(level, log, handler) {
+        // Suppress UNRESOLVED_IMPORT warnings from node_modules (transitive peer deps)
+        if (log.code === 'UNRESOLVED_IMPORT' && log.exporter && log.exporter.includes('node_modules')) {
+          return;
+        }
+        handler(level, log);
+      },
+    },
   },
   server: {
     open: true,
