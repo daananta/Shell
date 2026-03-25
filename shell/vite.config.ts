@@ -8,13 +8,7 @@ export default defineConfig({
   build: {
     outDir: "dist",
     rollupOptions: {
-      onLog(level, log, handler) {
-        // Suppress UNRESOLVED_IMPORT warnings from node_modules (transitive peer deps)
-        if (log.code === 'UNRESOLVED_IMPORT' && log.exporter && log.exporter.includes('node_modules')) {
-          return;
-        }
-        handler(level, log);
-      },
+      external: ['aptos', '@wallet-standard/core'],
     },
   },
   server: {
