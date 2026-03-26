@@ -1,5 +1,6 @@
 import { aptosClient } from "./aptosClient";
 import { MODULE_ADDRESS } from "@/constants";
+import { hexToUint8Array } from "./helpers";
 
 const aptos = aptosClient();
 
@@ -100,11 +101,21 @@ export async function getLikes(blobId: string | number[]): Promise<string[]> {
     if (!blobId || (Array.isArray(blobId) && blobId.length === 0) || (typeof blobId === "string" && blobId.length <= 2)) {
       return [];
     }
+    
+    let argBytes: number[] | Uint8Array;
+    if (Array.isArray(blobId)) {
+      argBytes = blobId;
+    } else if (blobId.startsWith("0x")) {
+      argBytes = hexToUint8Array(blobId);
+    } else {
+      argBytes = new TextEncoder().encode(blobId);
+    }
+
     const [result] = await aptos.view<[string[]]>({
       payload: {
         function: `${MODULE_ADDRESS}::locket_moment::get_likes`,
         typeArguments: [],
-        functionArguments: [Array.isArray(blobId) ? blobId : Array.from(new TextEncoder().encode(blobId))],
+        functionArguments: [Array.from(argBytes)],
       },
     });
     return result;
@@ -125,11 +136,21 @@ export async function getComments(blobId: string | number[]): Promise<CommentDat
     if (!blobId || (Array.isArray(blobId) && blobId.length === 0) || (typeof blobId === "string" && blobId.length <= 2)) {
       return [];
     }
+
+    let argBytes: number[] | Uint8Array;
+    if (Array.isArray(blobId)) {
+      argBytes = blobId;
+    } else if (blobId.startsWith("0x")) {
+      argBytes = hexToUint8Array(blobId);
+    } else {
+      argBytes = new TextEncoder().encode(blobId);
+    }
+
     const [result] = await aptos.view<[CommentData[]]>({
       payload: {
         function: `${MODULE_ADDRESS}::locket_moment::get_comments`,
         typeArguments: [],
-        functionArguments: [Array.isArray(blobId) ? blobId : Array.from(new TextEncoder().encode(blobId))],
+        functionArguments: [Array.from(argBytes)],
       },
     });
     return result;
