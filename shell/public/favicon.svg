@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6C5CE7;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#a855f7;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ec4899;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="shell-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f0e6ff;stop-opacity:0.9" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#00000033"/>
+    </filter>
+  </defs>
+  <!-- Background rounded square -->
+  <rect width="512" height="512" rx="108" ry="108" fill="url(#bg)"/>
+  <!-- Shell spiral icon -->
+  <g transform="translate(256, 268)" filter="url(#shadow)">
+    <!-- Outer spiral shell shape -->
+    <path d="M-8,-160 C80,-160 150,-110 170,-30 C190,50 160,130 90,170 C20,210 -70,200 -120,150 C-170,100 -180,20 -150,-50 C-120,-120 -60,-155 -8,-160 Z" 
+          fill="none" stroke="url(#shell-gradient)" stroke-width="28" stroke-linecap="round"/>
+    <!-- Inner spiral -->
+    <path d="M-8,-100 C50,-100 100,-65 112,-10 C124,45 100,95 55,118 C10,140 -40,130 -68,95 C-96,60 -100,10 -80,-30 C-60,-70 -25,-95 -8,-100 Z" 
+          fill="none" stroke="url(#shell-gradient)" stroke-width="22" stroke-linecap="round" opacity="0.85"/>
+    <!-- Core spiral -->
+    <path d="M-5,-45 C25,-45 50,-25 55,5 C60,35 45,60 20,70 C-5,80 -30,70 -42,48 C-54,26 -48,0 -32,-18 C-16,-36 2,-44 -5,-45 Z" 
+          fill="none" stroke="url(#shell-gradient)" stroke-width="16" stroke-linecap="round" opacity="0.7"/>
+    <!-- Center dot -->
+    <circle cx="0" cy="10" r="10" fill="white" opacity="0.9"/>
+  </g>
+</svg>
